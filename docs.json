@@ -1,0 +1,41 @@
+{
+  "plugin": {
+    "name": "hello-test",
+    "display_name": "تست ساده",
+    "version": "1.0.0",
+    "description": "افزونه تست برای آزمایش سیستم",
+    "author": "تست"
+  },
+  "api_endpoints": [
+    {
+      "name": "hello",
+      "method": "POST",
+      "description": "سلام گفتن به کاربر",
+      "parameters": {
+        "optional": [
+          {"name": "name", "type": "string", "description": "نام کاربر"}
+        ]
+      },
+      "example_request": "callCentralAPI('hello-test', 'hello', {name: 'علی'})"
+    },
+    {
+      "name": "time",
+      "method": "POST", 
+      "description": "دریافت زمان فعلی",
+      "example_request": "callCentralAPI('hello-test', 'time', {})"
+    }
+  ],
+  "views": [
+    {
+      "name": "greeting",
+      "description": "کارت خوش‌آمدگویی",
+      "parameters": {
+        "optional": [
+          {"name": "name", "type": "string", "description": "نام کاربر"},
+          {"name": "color", "type": "string", "description": "رنگ کارت"}
+        ]
+      },
+      "usage_example": "getViewFromCentral('hello-test', 'greeting', {name: 'علی', color: 'success'})"
+    }
+  ]
+}
